@@ -166,7 +166,9 @@ module ApexCharts
 
     def prepare_series_and_options(series, options)
       series = deep_copy(series)
+      Rails.logger.debug("\n\nSERIES:\n#{series.to_yaml}\n\n")
       options = deep_copy(options)
+      Rails.logger.debug("\n\nSERIES:\n#{options.to_yaml}\n\n")
       options[:id] ||= apexcharts_id
       [series, options]
     end
